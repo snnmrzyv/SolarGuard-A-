@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarGuard AI — Günəş Paneli İzləmə Sistemi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- REGION MODAL -->
+  <div id="region-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-icon">☀</div>
+      <h2>Xoş gəldiniz!</h2>
+      <p>Hansı regionun günəş panellərini izləmək istəyirsiniz?</p>
+      <div class="modal-regions" id="modal-regions">
+        <!-- JS tərəfindən doldurulur -->
+      </div>
+      <button class="btn-primary" id="modal-confirm">Davam Et</button>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <!-- AzTECH loqosu: loqo faylınızı (aztech-logo.png və ya .svg) 
+           layihə qovluğuna atın, src-i uyğunlaşdırın -->
+      <a href="#" class="aztech-logo-link" title="AzTECH">
+        <img src="aztech-logo.png" alt="AzTECH" class="aztech-logo-img">
+      </a>
+
+      <div class="nav-divider"></div>
+
+      <a href="#hero" class="nav-logo">
+        SolarGuard<span class="accent">AI</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#dashboard">İdarə Paneli</a></li>
+        <li><a href="#panels">Panellər</a></li>
+        <li><a href="#problems">Problemlər</a></li>
+        <li><a href="#how-it-works">Necə İşləyir</a></li>
+        <li><a href="#how-it-works" class="nav-cta">Necə İşləyir</a></li>
+      </ul>
+      <div class="region-pill" id="nav-region">
+        <span class="rp-dot"></span>
+        <span id="nav-region-name">Bütün Regionlar</span>
+      </div>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-pulse"></span>
+          Süni İntellekt + Robotic Texnologiyası
+        </div>
+        <h1 class="hero-title">
+          Günəş Panellərinizi<br>
+          <span class="grad-text">AI ilə Qoruyun</span>
+        </h1>
+        <p class="hero-desc">
+          SolarGuard AI kameralar, sensorlar və süni intellekt vasitəsilə günəş panellərini real vaxtda izləyir, toz və çirkləri aşkarlayır, robotic sistem vasitəsilə avtomatik təmizləyir.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="hero-demo-btn">
+            Demo İzlə
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <a href="#panels" class="btn-outline">Panellərə Bax</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat">
+            <div class="hstat-val" id="hs-total">0</div>
+            <div class="hstat-label">Ümumi Panel</div>
+          </div>
+          <div class="hstat-divider"></div>
+          <div class="hstat">
+            <div class="hstat-val green" id="hs-clean">0</div>
+            <div class="hstat-label">Təmiz</div>
+          </div>
+          <div class="hstat-divider"></div>
+          <div class="hstat">
+            <div class="hstat-val red" id="hs-problem">0</div>
+            <div class="hstat-label">Problemli</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hv-card">
+          <div class="hv-header">
+            <div class="hv-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+            <span class="hv-title-bar">Canlı Monitor</span>
+            <span class="hv-live"><span class="live-dot"></span>CANLI</span>
+          </div>
+          <div class="hv-body">
+            <div class="hv-map" id="hv-map">
+              <!-- JS tərəfindən doldurulur -->
+            </div>
+            <div class="hv-legend">
+              <span class="leg-item"><span class="leg-dot green"></span>Təmiz</span>
+              <span class="leg-item"><span class="leg-dot yellow"></span>Tozlu</span>
+              <span class="leg-item"><span class="leg-dot red"></span>Problem</span>
+            </div>
+            <div class="hv-alert" id="hv-alert">
+              <span class="alert-icon">📍</span>
+              <span id="hv-alert-text">Region seçin — panel statusu burada görünəcək</span>
+            </div>
+            <div class="hv-panel-ticker" id="hv-panel-ticker">
+              <!-- JS tərəfindən doldurulur -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-tag">İdarə Paneli</div>
+        <h2 class="section-title">Sistem İcmalı</h2>
+        <p class="section-sub">Seçilmiş regiondakı bütün panellərin real vaxtlı statistikası</p>
+      </div>
+
+      <div class="dash-region-bar">
+        <span class="drb-label">Region:</span>
+        <div class="region-tabs" id="region-tabs">
+          <!-- JS tərəfindən doldurulur -->
+        </div>
+      </div>
+
+      <div class="stat-cards" id="stat-cards">
+        <div class="stat-card">
+          <div class="sc-icon blue">☀</div>
+          <div class="sc-val" id="sc-total">0</div>
+          <div class="sc-label">Ümumi Panel</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-icon green">✓</div>
+          <div class="sc-val green" id="sc-clean">0</div>
+          <div class="sc-label">Təmiz Panel</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-icon yellow">⚠</div>
+          <div class="sc-val yellow" id="sc-dusty">0</div>
+          <div class="sc-label">Tozlu Panel</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-icon red">✗</div>
+          <div class="sc-val red" id="sc-problem">0</div>
+          <div class="sc-label">Problemli Panel</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-icon teal">⚡</div>
+          <div class="sc-val teal" id="sc-output">0</div>
+          <div class="sc-label">Enerji Çıxışı (kW)</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-icon purple">%</div>
+          <div class="sc-val purple" id="sc-eff">0</div>
+          <div class="sc-label">Orta Səmərəlilik</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-icon red">💸</div>
+          <div class="sc-val red" id="sc-loss">0</div>
+          <div class="sc-label">İtki (AZN/gün)</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-icon yellow">🚨</div>
+          <div class="sc-val yellow" id="sc-highprio">0</div>
+          <div class="sc-label">Yüksək Prioritet</div>
+        </div>
+        <div class="stat-card water-tank-card">
+          <div class="sc-icon blue">💧</div>
+          <div class="sc-val blue" id="sc-tank" style="font-size:1.15rem;">7.4t / 10t</div>
+          <div class="sc-label">Su Tankı (Region)</div>
+          <div class="tank-mini-bar"><div class="tank-mini-fill" id="tank-mini-fill" style="width:74%"></div></div>
+        </div>
+      </div>
+
+      <!-- CHARTS -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <h4>Status Bölgüsü</h4>
+          <div class="donut-wrap">
+            <canvas id="donut-chart" width="160" height="160"></canvas>
+            <div class="donut-center" id="donut-center">
+              <span class="dc-num" id="dc-total">0</span>
+              <span class="dc-label">Panel</span>
+            </div>
+          </div>
+          <div class="chart-legend" id="chart-legend"></div>
+        </div>
+        <div class="chart-card flex-1">
+          <h4>Region üzrə Səmərəlilik (%)</h4>
+          <div class="bar-chart" id="bar-chart">
+            <!-- JS tərəfindən doldurulur -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANELS -->
+  <section id="panels">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-tag">Panel Monitor</div>
+        <h2 class="section-title">Bütün Panellər</h2>
+        <p class="section-sub">Canlı status, səmərəlilik və enerji məlumatları</p>
+      </div>
+
+      <div class="panel-controls">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input type="text" id="panel-search" class="search-input" placeholder="Panel axtar (məs. BK-101)...">
+        </div>
+        <div class="filter-tabs" id="status-tabs">
+          <button class="ftab active" data-status="all">Hamısı</button>
+          <button class="ftab green" data-status="clean">Təmiz</button>
+          <button class="ftab yellow" data-status="dusty">Tozlu</button>
+          <button class="ftab red" data-status="problem">Problem</button>
+        </div>
+        <select class="region-select" id="panel-region-filter">
+          <!-- JS tərəfindən doldurulur -->
+        </select>
+      </div>
+
+      <div class="panels-grid" id="panels-grid">
+        <!-- JS tərəfindən doldurulur -->
+      </div>
+      <div class="no-results hidden" id="no-results">Nəticə tapılmadı</div>
+    </div>
+  </section>
+
+  <!-- PROBLEMATIC PANELS -->
+  <section id="problems">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-tag">Diqqət Tələb Edir</div>
+        <h2 class="section-title">Problemli Panellər</h2>
+        <p class="section-sub">Dərhal müdaxilə tələb edən panellər</p>
+      </div>
+
+      <div class="problem-search-row">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input type="text" id="prob-search" class="search-input" placeholder="Region və ya ID axtar...">
+        </div>
+        <select class="region-select" id="prob-region-filter">
+          <!-- JS tərəfindən doldurulur -->
+        </select>
+      </div>
+
+      <div class="problems-list" id="problems-list">
+        <!-- JS tərəfindən doldurulur -->
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-tag">Proses</div>
+        <h2 class="section-title">Necə İşləyir?</h2>
+        <p class="section-sub">Aşkarlamadan təmizliyə qədər tam avtomatlaşdırılmış 4 addımlı proses</p>
+      </div>
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">📷</div>
+          <h3>Məlumat Toplanması</h3>
+          <p>Kameralar və multispektral sensorlar hər paneli gecə-gündüz fasiləsiz izləyir, yüksək keyfiyyətli görüntü və istilik məlumatları toplayır.</p>
+          <div class="step-tag">Kameralar · Sensorlar</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">🤖</div>
+          <h3>AI Analizi</h3>
+          <p>Dərin öyrənmə modeli hər fotoşəkili 200ms-dən az müddətdə analiz edir, toz, çirkab və buxar növlərini 99.2% dəqiqliklə müəyyən edir.</p>
+          <div class="step-tag">Dərin Öyrənmə · Kompüter Görmə</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">🚨</div>
+          <h3>Avtomatik Xəbərdarlıq</h3>
+          <p>Çirklənmə həddini aşdıqda sistem avtomatik bildiriş göndərir, idarəetmə panelinə qeyd edir və təmizlik növbəsinə əlavə edir.</p>
+          <div class="step-tag">Real Vaxt · Bildiriş</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-icon">🤖</div>
+          <h3>Robotic Təmizlik</h3>
+          <p>Rels üzərindəki robotic qol problem olan panelə hərəkət edir, GPS + kompüter görmə ilə dəqiq yanaşır, su tankından yüksək təzyiqli su ilə paneli təmizləyir.</p>
+          <div class="step-tag">Avtonomluq · Dəqiqlik · Su Tankı</div>
+        </div>
+      </div>
+      <div class="step-complete">
+        <div class="sc-check">✓</div>
+        <div>
+          <strong>Tamamlandı — Hesabat Hazırlandı</strong>
+          <p>Sensor effektivliyin bərpasını yoxlayır. İdarə panelinə tam hesabat əlavə edilir: keçən vaxt, istifadə olunan su, effektivlik artımı.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        SolarGuard<span class="accent">AI</span>
+      </div>
+      <div class="footer-links">
+        <a href="#dashboard">İdarə Paneli</a>
+        <a href="#panels">Panellər</a>
+        <a href="#problems">Problemlər</a>
+        <a href="#how-it-works">Necə İşləyir</a>
+      </div>
+      <div class="footer-copy">© 2026 SolarGuard AI. Bütün hüquqlar qorunur.</div>
+    </div>
+  </footer>
+
+  <!-- PANEL DETAIL MODAL -->
+  <div id="panel-modal" class="modal-overlay hidden">
+    <div class="modal-box panel-modal-box">
+      <button class="modal-close" id="panel-modal-close">✕</button>
+      <div id="panel-modal-content"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
